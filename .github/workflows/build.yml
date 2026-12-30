@@ -1,0 +1,21 @@
+name: Build Geode Mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unzip
+        run: unzip -o old-objects.zip
+      - name: Build
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          path: old-objects
+          target: Android64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: old-objects-android
+          path: ${{ steps.build.outputs.build-output }}
