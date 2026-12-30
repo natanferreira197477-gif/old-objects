@@ -18,8 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Unzip
-        shell: bash
-        run: unzip -o old-objects.zip
+        shell: pwsh
+        run: Expand-Archive -Path old-objects.zip -DestinationPath . -Force
       - name: Build
         uses: geode-sdk/build-geode-mod@main
         with:
